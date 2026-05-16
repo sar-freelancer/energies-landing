@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Réduisez vos factures d'énergie avec nos solutions photovoltaïques, pompes à chaleur et systèmes solaires. Devis gratuit et accompagnement pour les aides de l'État.">
+<title>Énergies Solaires – Devis Gratuit & Aides de l'État</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a4a2e;
+    --green-mid: #2d7a4f;
+    --green-light: #4caf78;
+    --green-pale: #e8f5ee;
+    --gold: #f0a500;
+    --gold-light: #ffc93c;
+    --gold-pale: #fff8e6;
+    --white: #ffffff;
+    --off-white: #f8faf9;
+    --gray: #6b7280;
+    --gray-light: #e5e7eb;
+    --text-dark: #111827;
+    --text-mid: #374151;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--green-dark);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo .sun {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .nav-cta {
+    background: var(--green-mid);
+    color: white;
+    border: none; border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--green-dark); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    padding: 7rem 2rem 4rem;
+    background: linear-gradient(135deg, var(--green-dark) 0%, #2d5a3d 55%, #1e3d2f 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,165,0,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -10%; left: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(76,175,120,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: center;
+    position: relative; z-index: 2;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(240,165,0,0.2);
+    border: 1px solid rgba(240,165,0,0.4);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 500; margin-bottom: 1.5rem;
+  }
+
+  .badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1;
+    color: white; margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .accent { color: var(--gold-light); }
+
+  .hero-desc {
+    font-size: 1.1rem; line-height: 1.7;
+    color: rgba(255,255,255,0.75); margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+  }
+
+  .stat { }
+
+  .stat .num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .stat .label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  /* ===== FORM CARD ===== */
+  .form-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  }
+
+  .form-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 0.4rem;
+  }
+
+  .form-card p {
+    font-size: 0.85rem; color: var(--gray);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--text-mid); margin-bottom: 0.4rem;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.92rem; color: var(--text-dark);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--green-mid);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .btn-submit {
+    width: 100%; padding: 0.9rem;
+    background: var(--green-mid);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-submit:hover { background: var(--green-dark); }
+  .btn-submit:active { transform: scale(0.99); }
+
+  .form-note {
+    text-align: center; font-size: 0.75rem;
+    color: var(--gray); margin-top: 0.75rem;
+  }
+
+  .form-note span { color: var(--green-mid); }
+
+  /* Confirmation */
+  .confirm-box {
+    display: none; text-align: center; padding: 1.5rem 0;
+  }
+
+  .confirm-box .check {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+  }
+
+  .confirm-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; color: var(--green-dark); margin-bottom: 0.5rem;
+  }
+
+  .confirm-box p { font-size: 0.9rem; color: var(--gray); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 5rem 2rem; }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    padding: 0.3rem 1rem;
+    border-radius: 50px; font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; color: var(--green-dark);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: var(--gray);
+    max-width: 560px; line-height: 1.7; margin-bottom: 3rem;
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits { background: var(--off-white); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .benefit-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid var(--gray-light);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(45,122,79,0.1);
+  }
+
+  .benefit-icon {
+    width: 52px; height: 52px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.25rem;
+  }
+
+  .benefit-icon.green { background: var(--green-pale); }
+  .benefit-icon.gold { background: var(--gold-pale); }
+
+  .benefit-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 0.6rem;
+  }
+
+  .benefit-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+  /* ===== PRODUCTS ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--gray-light);
+  }
+
+  .product-top {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .product-top.solar { background: linear-gradient(135deg, #fff8e6, #ffe8a3); }
+  .product-top.heat { background: linear-gradient(135deg, #e8f5ee, #b8e0c8); }
+  .product-top.combo { background: linear-gradient(135deg, #e6f1fb, #b5d4f4); }
+
+  .product-body { padding: 1.5rem; }
+
+  .product-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 0.5rem;
+  }
+
+  .product-body p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; margin-bottom: 1rem; }
+
+  .product-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-pale); color: var(--green-mid);
+    padding: 0.3rem 0.8rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* ===== SUBSIDIES ===== */
+  .subsidies { background: var(--green-dark); color: white; }
+
+  .subsidies .section-title { color: white; }
+  .subsidies .section-sub { color: rgba(255,255,255,0.65); }
+  .subsidies .section-tag { background: rgba(240,165,0,0.2); color: var(--gold-light); }
+
+  .aid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .aid-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .aid-card .amount {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800;
+    color: var(--gold-light); margin-bottom: 0.25rem;
+  }
+
+  .aid-card .aid-name {
+    font-size: 0.88rem; font-weight: 500;
+    color: white; margin-bottom: 0.5rem;
+  }
+
+  .aid-card .aid-desc {
+    font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.6;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--off-white); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid var(--gray-light);
+  }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  .testi-text {
+    font-size: 0.92rem; color: var(--text-mid);
+    line-height: 1.7; margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 0.85rem; color: white;
+  }
+
+  .avatar.a1 { background: var(--green-mid); }
+  .avatar.a2 { background: #1a6b9a; }
+  .avatar.a3 { background: #7c4dbd; }
+
+  .author-info .name {
+    font-weight: 500; font-size: 0.9rem; color: var(--text-dark);
+  }
+
+  .author-info .location {
+    font-size: 0.78rem; color: var(--gray);
+  }
+
+  /* ===== CTA SECTION ===== */
+  .cta-section {
+    background: linear-gradient(135deg, var(--gold) 0%, #e08c00 100%);
+    text-align: center;
+  }
+
+  .cta-section .section-title { color: white; }
+  .cta-section p { color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 2rem; }
+
+  .btn-white {
+    display: inline-block;
+    background: white; color: var(--green-dark);
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--green-dark); color: rgba(255,255,255,0.5);
+    padding: 2rem; text-align: center; font-size: 0.82rem;
+  }
+
+  footer .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800; color: white;
+    font-size: 1.1rem; margin-bottom: 0.5rem;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; position: relative;
+  }
+
+  .step {
+    text-align: center; padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--green-light); font-size: 1.5rem;
+    display: none;
+  }
+
+  @media (min-width: 800px) {
+    .step:not(:last-child)::after { display: block; }
+  }
+
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--green-pale);
+    border: 2px solid var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 800;
+    color: var(--green-mid); margin: 0 auto 1rem;
+  }
+
+  .step h4 {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 0.4rem;
+  }
+
+  .step p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-row { gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.7s ease both; }
+  .form-card { animation: fadeUp 0.7s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="sun">☀️</div>
+    Énergies+
+  </div>
+  <a href="#contact" class="nav-cta">Devis Gratuit →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="dot"></span>
+        Certifié RGE · Aide de l'État disponible
+      </div>
+      <h1>
+        Économisez jusqu'à<br>
+        <span class="accent">70% sur vos factures</span><br>
+        d'énergie
+      </h1>
+      <p class="hero-desc">
+        Panneaux photovoltaïques, pompes à chaleur et systèmes solaires combinés.
+        Nous vous accompagnons du devis à l'installation, avec toutes les démarches administratives pour les aides de l'État.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="num">+2 000</div>
+          <div class="label">Installations réalisées</div>
+        </div>
+        <div class="stat">
+          <div class="num">10 ans</div>
+          <div class="label">De garantie</div>
+        </div>
+        <div class="stat">
+          <div class="num">72 h</div>
+          <div class="label">Délai de réponse</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card" id="contact">
+      <h2>Obtenez votre devis gratuit</h2>
+      <p>Un conseiller vous rappelle sous 72h pour un audit énergétique personnalisé.</p>
+
+      <form id="lead-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" placeholder="Jean" required>
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" placeholder="Dupont" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail *</label>
+          <input type="email" id="email" placeholder="jean@exemple.fr" required>
+        </div>
+        <div class="form-group">
+          <label for="tel">Numéro de téléphone *</label>
+          <input type="tel" id="tel" placeholder="06 00 00 00 00" required>
+        </div>
+        <div class="form-group">
+          <label for="interet">Je m'intéresse à…</label>
+          <select id="interet">
+            <option value="">Sélectionner un service</option>
+            <option>Panneaux photovoltaïques</option>
+            <option>Pompe à chaleur</option>
+            <option>Système solaire combiné</option>
+            <option>Aide & subventions de l'État</option>
+            <option>Audit énergétique complet</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Demander mon devis gratuit →</button>
+        <p class="form-note">🔒 Vos données sont <span>protégées et confidentielles</span>. Aucun spam.</p>
+      </form>
+
+      <div class="confirm-box" id="confirm">
+        <div class="check">✅</div>
+        <h3>Merci pour votre demande !</h3>
+        <p>Un conseiller Énergies+ vous contactera dans les <strong>72 heures</strong>. Un e-mail de confirmation vous a été envoyé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <span class="section-tag">Pourquoi choisir Énergies+ ?</span>
+    <h2 class="section-title">Des économies réelles,<br>un accompagnement total</h2>
+    <p class="section-sub">De la première prise de contact jusqu'à la mise en service, nous gérons tout pour vous — sans surprise, sans stress.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon gold">💰</div>
+        <h3>Économies immédiates</h3>
+        <p>Réduisez vos factures d'électricité et de chauffage de 40 à 70 % dès la première année d'utilisation.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon green">📋</div>
+        <h3>Aides & subventions</h3>
+        <p>Nous vous aidons à obtenir toutes les aides disponibles : MaPrimeRénov', CEE, TVA réduite et éco-prêt à taux zéro.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon gold">🏅</div>
+        <h3>Installateurs certifiés RGE</h3>
+        <p>Tous nos techniciens sont certifiés Reconnu Garant de l'Environnement, condition obligatoire pour les aides de l'État.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon green">🛡️</div>
+        <h3>Garantie 10 ans</h3>
+        <p>Chaque installation est couverte par une garantie décennale sur la pose et une garantie fabricant sur les équipements.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon gold">📞</div>
+        <h3>Suivi personnalisé</h3>
+        <p>Un conseiller dédié vous accompagne à chaque étape, des démarches administratives à la mise en service de votre installation.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon green">🌱</div>
+        <h3>Impact écologique positif</h3>
+        <p>Réduisez votre empreinte carbone et participez activement à la transition énergétique française.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="container">
+    <span class="section-tag">Nos solutions</span>
+    <h2 class="section-title">L'énergie propre adaptée<br>à vos besoins</h2>
+    <p class="section-sub">Des équipements de dernière génération sélectionnés pour leur performance, leur durabilité et leur rapport qualité-prix.</p>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-top solar">☀️</div>
+        <div class="product-body">
+          <h3>Panneaux Photovoltaïques</h3>
+          <p>Produisez votre propre électricité et revendez le surplus à EDF. Amortissement moyen en 7 à 9 ans.</p>
+          <span class="product-tag">⚡ Production jusqu'à 8 000 kWh/an</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-top heat">🌡️</div>
+        <div class="product-body">
+          <h3>Pompe à Chaleur</h3>
+          <p>Chauffage et eau chaude sanitaire à faible consommation. Rendement 3 à 5 fois supérieur à un chauffage classique.</p>
+          <span class="product-tag">🌿 COP jusqu'à 5 — Très haute efficacité</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-top combo">🔄</div>
+        <div class="product-body">
+          <h3>Système Solaire Combiné</h3>
+          <p>La combinaison idéale : panneaux solaires thermiques pour le chauffage et la production d'eau chaude. Indépendance maximale.</p>
+          <span class="product-tag">💡 Jusqu'à 70% d'autonomie énergétique</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background: var(--off-white);">
+  <div class="container">
+    <span class="section-tag">Comment ça marche ?</span>
+    <h2 class="section-title">Simple, rapide, sans tracas</h2>
+    <p class="section-sub">De votre premier contact à la mise en service, nous gérons tout en 4 étapes.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Demande de devis</h4>
+        <p>Remplissez le formulaire en 2 minutes. Gratuit et sans engagement.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Audit énergétique</h4>
+        <p>Un expert visite votre domicile pour évaluer vos besoins réels.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Dossier d'aides</h4>
+        <p>Nous constituons votre dossier pour maximiser les subventions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Installation & suivi</h4>
+        <p>Pose rapide par nos techniciens certifiés, avec garantie incluse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSIDIES -->
+<section class="subsidies">
+  <div class="container">
+    <span class="section-tag">Aides de l'État 2025</span>
+    <h2 class="section-title">Profitez des aides<br>auxquelles vous avez droit</h2>
+    <p class="section-sub">Le gouvernement français subventionne massivement la rénovation énergétique. Nous vous aidons à en bénéficier.</p>
+
+    <div class="aid-grid">
+      <div class="aid-card">
+        <div class="amount">70%</div>
+        <div class="aid-name">MaPrimeRénov'</div>
+        <div class="aid-desc">Jusqu'à 70 % de prise en charge selon vos revenus et le type de travaux réalisés.</div>
+      </div>
+      <div class="aid-card">
+        <div class="amount">5,5%</div>
+        <div class="aid-name">TVA Réduite</div>
+        <div class="aid-desc">TVA à taux réduit de 5,5 % au lieu de 20 % sur l'ensemble des travaux d'isolation et d'énergie renouvelable.</div>
+      </div>
+      <div class="aid-card">
+        <div class="amount">50 000€</div>
+        <div class="aid-name">Éco-Prêt à 0 %</div>
+        <div class="aid-desc">Jusqu'à 50 000 € de prêt sans intérêts pour financer vos travaux de rénovation énergétique.</div>
+      </div>
+      <div class="aid-card">
+        <div class="amount">CEE</div>
+        <div class="aid-name">Certificats d'Économie</div>
+        <div class="aid-desc">Primes versées par les fournisseurs d'énergie pour toute installation d'équipement performant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <span class="section-tag">Témoignages clients</span>
+    <h2 class="section-title">Ils ont sauté le pas,<br>ils ne le regrettent pas</h2>
+    <p class="section-sub">Plus de 2 000 foyers font confiance à Énergies+ pour leur transition énergétique.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Installation rapide et professionnelle. Ma facture EDF a été divisée par trois en seulement 6 mois. L'équipe m'a accompagné pour toutes les aides, je n'ai rien eu à faire !"</p>
+        <div class="testi-author">
+          <div class="avatar a1">MB</div>
+          <div class="author-info">
+            <div class="name">Marie B.</div>
+            <div class="location">Lyon, Auvergne-Rhône-Alpes</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"J'étais sceptique au départ, mais les résultats sont là. MaPrimeRénov' a couvert 60 % du coût total. Je recommande vivement Énergies+ pour leur sérieux et leur réactivité."</p>
+        <div class="testi-author">
+          <div class="avatar a2">PR</div>
+          <div class="author-info">
+            <div class="name">Pierre R.</div>
+            <div class="location">Bordeaux, Nouvelle-Aquitaine</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Le système solaire combiné est parfait pour notre maison. En été nous sommes totalement autonomes. Le conseiller a été disponible et à l'écoute tout au long du projet."</p>
+        <div class="testi-author">
+          <div class="avatar a3">SF</div>
+          <div class="author-info">
+            <div class="name">Sophie F.</div>
+            <div class="location">Nantes, Pays de la Loire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="section-title">Prêt à réduire vos factures ?</h2>
+    <p>Obtenez votre devis personnalisé gratuitement. Sans engagement, sans frais cachés.</p>
+    <a href="#contact" class="btn-white">Demander mon audit gratuit →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">☀️ Énergies+</div>
+  <p>Installateur certifié RGE · Membre du réseau Quali'EnR</p>
+  <p style="margin-top: 0.5rem;">© 2025 Énergies+. Tous droits réservés · <a href="#" style="color: rgba(255,255,255,0.4);">Mentions légales</a> · <a href="#" style="color: rgba(255,255,255,0.4);">Politique de confidentialité</a></p>
+</footer>
+
+<script>
+  /* Google Analytics placeholder */
+  // window.dataLayer = window.dataLayer || [];
+  // function gtag(){dataLayer.push(arguments);}
+  // gtag('js', new Date());
+  // gtag('config', 'G-XXXXXXXXXX'); // Remplacer par votre ID Analytics
+
+  /* Form submission */
+  const form = document.getElementById('lead-form');
+  const confirmBox = document.getElementById('confirm');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const prenom = document.getElementById('prenom').value;
+    const nom = document.getElementById('nom').value;
+    const email = document.getElementById('email').value;
+
+    /* Ici: envoyez les données à votre CRM ou backend
+       Exemple avec un service comme Formspree:
+       fetch('https://formspree.io/f/VOTRE_ID', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ prenom, nom, email, ... })
+       });
+    */
+
+    form.style.display = 'none';
+    confirmBox.style.display = 'block';
+
+    /* Optionnel: tracking de conversion */
+    // gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXXXXX' });
+  });
+
+  /* Smooth scroll for anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
